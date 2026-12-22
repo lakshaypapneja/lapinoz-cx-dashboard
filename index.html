@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Pino'z Outlet Review Audit - India</title>
+  <meta name="description" content="Public Google Maps review audit of La Pino'z Pizza outlets across India, outlet by outlet.">
+  <style>
+    :root {
+      /* Sampled directly from lapinozpizza.in (--brand-primary / --header-bg) */
+      --accent: #006630;
+      --accent-hover: #005026;
+      --accent-soft: #e9f3ed;
+      --accent-border: #bfd9c9;
+
+      /* Editorial near-black ink on off-white */
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-alt: #faf9f5;
+      --ink: #121413;
+      --ink-2: #3d423f;
+      --ink-muted: #666c68;
+      --border: #e2e0d8;
+      --border-strong: #ccc9be;
+
+      /* Restrained semantic ink for 1-2 star contrast */
+      --neg: #a61c1c;
+      --neg-soft: #fbeeee;
+      --neg-border: #ecc8c8;
+      --warn: #8a5300;
+      --warn-soft: #fdf5e6;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 6px;
+      --max-w: 1220px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Top Brand Bar */
+    .topbar {
+      background: var(--accent);
+      color: #ffffff;
+      border-bottom: 1px solid var(--accent-hover);
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      letter-spacing: 0.01em;
+    }
+    .topbar-brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .topbar-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0.92;
+    }
+    .topbar a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Page Header */
+    header.page-head {
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .scope-note {
+      margin: 0;
+      max-width: 920px;
+      color: var(--ink-2);
+      font-size: 13.5px;
+    }
+    .scope-note strong {
+      color: var(--ink);
+    }
+
+    /* Headline Strip — 3 Numbers */
+    .headline-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 780px) {
+      .headline-strip { grid-template-columns: 1fr; }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .kpi-card.is-neg {
+      border-top-color: var(--neg);
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .kpi-val {
+      font-size: clamp(28px, 3.6vw, 38px);
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .kpi-card.is-neg .kpi-val { color: var(--neg); }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.4;
+    }
+    .filter-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 155px;
+      flex: 1 1 160px;
+    }
+    .filter-group label {
+      font-size: 11px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .filter-group select,
+    .filter-group input[type="search"] {
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .filter-group select:focus,
+    .filter-group input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: -1px;
+    }
+    .filter-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-left: auto;
+    }
+    .btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink-2);
+    }
+    .btn-ghost:hover { background: var(--bg); color: var(--ink); }
+
+    /* Section Headings */
+    section.block {
+      margin-bottom: 32px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .sec-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Comparison Cards Grid */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 980px) {
+      .comp-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+    }
+
+    /* Horizontal Bar Charts */
+    .bar-group {
+      margin-bottom: 14px;
+    }
+    .bar-group:last-of-type { margin-bottom: 0; }
+    .bar-group-label {
+      font-size: 11px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 118px 1fr 54px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 12.5px;
+    }
+    .bar-name {
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-track {
+      height: 12px;
+      background: var(--bg);
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+    .bar-fill.muted { background: #748079; }
+    .bar-fill.neg { background: var(--neg); }
+    .bar-fill.neg-soft { background: #d46a6a; }
+    .bar-val {
+      text-align: right;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .callout-note {
+      margin-top: 12px;
+      padding: 9px 11px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--border-strong);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .callout-note.accent {
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Ownership Disclosure Box */
+    .ownership-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .own-box {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 4px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .own-box .big {
+      font-size: 20px;
+      font-weight: 750;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .own-box .lbl {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* Theme Breakdown Bottom 30 vs Top 30 */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 860px) {
+      .theme-grid { grid-template-columns: 1fr; }
+    }
+    .legend {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      user-select: none;
+    }
+    th.sortable {
+      cursor: pointer;
+    }
+    th.sortable:hover {
+      color: var(--ink);
+      background: #efede6;
+    }
+    th.sort-asc::after { content: " ▲"; color: var(--accent); }
+    th.sort-desc::after { content: " ▼"; color: var(--accent); }
+    td.r, th.r { text-align: right; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fbfaf7; }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-high {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .badge-low {
+      background: var(--surface-alt);
+      color: var(--ink-2);
+      border: 1px solid var(--border-strong);
+    }
+    .badge-neg {
+      background: var(--neg-soft);
+      color: var(--neg);
+      border: 1px solid var(--neg-border);
+    }
+    .badge-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid #ead3a8;
+    }
+
+    /* Quoted Reviews inside Bottom 30 */
+    .quote-cell {
+      min-width: 320px;
+      max-width: 460px;
+    }
+    .quote-item {
+      padding: 7px 9px;
+      background: var(--surface-alt);
+      border-left: 2px solid var(--neg);
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 6px;
+      font-size: 12px;
+      line-height: 1.42;
+      color: var(--ink-2);
+    }
+    .quote-item:last-child { margin-bottom: 0; }
+    .quote-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 3px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .quote-stars {
+      font-weight: 700;
+      color: var(--neg);
+    }
+    .quote-toggle {
+      margin-top: 4px;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quote-toggle:hover { text-decoration: underline; }
+    .extra-quotes { display: none; margin-top: 6px; }
+    .extra-quotes.open { display: block; }
+
+    /* Low-Data Section */
+    .low-data-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .low-data-controls input[type="search"] {
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      min-width: 240px;
+      font-size: 13px;
+    }
+    .pager {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    /* Limitations Grid */
+    .limits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 820px) {
+      .limits-grid { grid-template-columns: 1fr; }
+    }
+    .limit-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+    }
+    .limit-item h3 {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .limit-item p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-strong);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+    #error-banner {
+      display: none;
+      background: var(--neg-soft);
+      border: 1px solid var(--neg-border);
+      color: var(--neg);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">La Pino'z Outlet Review Audit — India</div>
+      <div class="topbar-meta">
+        <span>Scrape date: <strong id="top-scrape-date" class="num">—</strong></span>
+        <span>Active listings found: <strong id="top-discovered" class="num">—</strong> / ~700 reported</span>
+        <a href="data/stores.json" target="_blank" rel="noopener">Raw data (data/stores.json)</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div id="error-banner"></div>
+
+    <header class="page-head">
+      <h1>La Pino'z Outlet Review Audit - India</h1>
+      <p class="scope-note">
+        Outlet-by-outlet audit of publicly visible Google Maps listings and written reviews for La Pino'z Pizza across India as of <strong id="head-scrape-date" class="num">—</strong>.
+        Uses only publicly visible Google Maps data; <strong>this is not a survey, and nothing on this page describes company practice</strong>.
+        Only outlets with <strong>30+ written reviews</strong> enter averages, charts, and rankings; thinner or unscraped outlets are isolated in the separate low-data table below.
+      </p>
+    </header>
+
+    <!-- Headline Strip: Three Numbers -->
+    <section class="headline-strip" aria-label="Headline audit metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>Outlets Analysed</span>
+          <span id="kpi-filter-tag-1" class="filter-pill" style="display:none">Filtered</span>
+        </div>
+        <div class="kpi-val num" id="kpi-analysed">—</div>
+        <div class="kpi-sub num" id="kpi-analysed-sub">Loading data/stores.json…</div>
+      </div>
+
+      <div class="kpi-card is-neg">
+        <div class="kpi-label">
+          <span>Chain 1–2★ Share</span>
+          <span id="kpi-filter-tag-2" class="filter-pill" style="display:none">Filtered</span>
+        </div>
+        <div class="kpi-val num" id="kpi-lowshare">—</div>
+        <div class="kpi-sub num" id="kpi-lowshare-sub">—</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">
+          <span>Best vs Worst City Spread</span>
+          <span id="kpi-filter-tag-3" class="filter-pill" style="display:none">Filtered</span>
+        </div>
+        <div class="kpi-val num" id="kpi-spread">—</div>
+        <div class="kpi-sub num" id="kpi-spread-sub">—</div>
+      </div>
+    </section>
+
+    <!-- Filters + CSV Export -->
+    <section class="filter-bar" aria-label="Audit filters">
+      <div class="filter-group">
+        <label for="filter-state">State</label>
+        <select id="filter-state"><option value="ALL">All States</option></select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-density">City Density</label>
+        <select id="filter-density">
+          <option value="ALL">All Densities</option>
+          <option value="high">High-density (10+ outlets)</option>
+          <option value="low">Low-density (&lt;10 outlets)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-rating">Rating Band</label>
+        <select id="filter-rating">
+          <option value="ALL">All Ratings</option>
+          <option value="lt35">Under 3.5★</option>
+          <option value="35to39">3.5★ – 3.9★</option>
+          <option value="40to44">4.0★ – 4.4★</option>
+          <option value="gte45">4.5★ and above</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button type="button" class="btn btn-ghost" id="btn-reset" style="display:none">Reset filters</button>
+        <button type="button" class="btn btn-primary" id="btn-export-csv">Export CSV</button>
+      </div>
+    </section>
+
+    <!-- Core Comparisons -->
+    <section class="block" aria-label="Structural comparisons">
+      <div class="sec-head">
+        <h2>Structural Comparisons</h2>
+        <span class="sec-meta num" id="comp-scope-note">Computed on analysed outlets (≥30 written reviews)</span>
+      </div>
+      <div class="comp-grid">
+        <!-- Density Comparison -->
+        <div class="card">
+          <h3 class="card-title">High-Density (10+ Outlets) vs Low-Density Cities</h3>
+          <p class="card-sub">City density counts all active La Pino'z listings discovered in each city.</p>
+          <div id="chart-density"></div>
+        </div>
+
+        <!-- Opening-Date Proxy Comparison -->
+        <div class="card">
+          <h3 class="card-title">New-Outlet Proxy (≤18 Months) vs Base</h3>
+          <p class="card-sub">Earliest captured review within 18 months (<span id="cutoff-label" class="num">—</span>) vs older base.</p>
+          <div id="chart-opening"></div>
+          <div class="callout-note" id="opening-proxy-note"></div>
+        </div>
+
+        <!-- Ownership Disclosure -->
+        <div class="card">
+          <h3 class="card-title">Company-Operated vs Franchise Split</h3>
+          <p class="card-sub">Only outlets explicitly stating ownership in Maps listing name or address.</p>
+          <div id="chart-ownership"></div>
+          <div class="callout-note accent" id="ownership-disclosure"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Theme Breakdown: Bottom 30 vs Top 30 -->
+    <section class="block" aria-label="Complaint theme breakdown">
+      <div class="sec-head">
+        <h2>Complaint Mix: Bottom 30 vs Top 30 Analysed Outlets</h2>
+        <span class="sec-meta" id="theme-cohort-note">—</span>
+      </div>
+      <div class="theme-grid">
+        <div class="card">
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--neg)"></span>Bottom 30 (share of 1–2★ written reviews)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>Top 30 (share of 1–2★ written reviews)</span>
+          </div>
+          <div id="chart-themes"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Cohort Summary (Bottom 30 vs Top 30)</h3>
+          <p class="card-sub">Ranked by Google Maps rating (tie-broken by 1–2★ written review share).</p>
+          <div id="table-theme-summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- City Table -->
+    <section class="block" aria-label="City breakdown table">
+      <div class="sec-head">
+        <h2>City Breakdown</h2>
+        <span class="sec-meta num" id="city-count-note">Click any column header to sort</span>
+      </div>
+      <div class="table-wrap">
+        <table id="city-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="city">City</th>
+              <th class="sortable" data-sort="state">State</th>
+              <th class="sortable r" data-sort="total_active_outlets">Active Outlets</th>
+              <th class="sortable r" data-sort="analysed_outlets">Analysed (≥30)</th>
+              <th class="sortable r" data-sort="avg_rating">Avg Rating</th>
+              <th class="sortable r" data-sort="median_rating">Median</th>
+              <th class="sortable r" data-sort="written_reviews">Written Revs</th>
+              <th class="sortable r" data-sort="low_star_share">1–2★ Share</th>
+              <th class="sortable r" data-sort="unanswered_low_star_share">Unanswered 1–2★</th>
+            </tr>
+          </thead>
+          <tbody id="city-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom 30 with Quoted Reviews -->
+    <section class="block" aria-label="Bottom 30 outlets with quoted reviews">
+      <div class="sec-head">
+        <h2>Bottom 30 Analysed Outlets — With Verbatim 1–2★ Reviews</h2>
+        <span class="sec-meta num" id="bottom30-meta">Lowest rated outlets meeting the ≥30 written-review threshold</span>
+      </div>
+      <div class="table-wrap">
+        <table id="bottom30-table">
+          <thead>
+            <tr>
+              <th class="r">#</th>
+              <th>Outlet &amp; Location</th>
+              <th class="r">Rating</th>
+              <th class="r">Written</th>
+              <th class="r">1–2★ Share</th>
+              <th class="r">Unanswered</th>
+              <th>Complaint Hits (1–2★)</th>
+              <th>Quoted 1–2★ Reviews</th>
+            </tr>
+          </thead>
+          <tbody id="bottom30-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Separate Low-Data Table -->
+    <section class="block" aria-label="Low-data outlets excluded from averages">
+      <div class="sec-head">
+        <h2>Low-Data &amp; Below-Threshold Outlets (Excluded from All Averages)</h2>
+        <span class="sec-meta num" id="lowdata-meta">—</span>
+      </div>
+      <div class="callout-note" style="margin-top:0; margin-bottom:12px;">
+        <strong>Excluded from all averages, rankings, and comparisons above.</strong> These active Google Maps listings had fewer than 30 scraped written reviews (either below 30 total written reviews or outside the newest-first Apify review scrape pass).
+      </div>
+      <div class="low-data-controls">
+        <input type="search" id="lowdata-search" placeholder="Search low-data outlets by name, city, or state…">
+        <div class="pager">
+          <button type="button" class="btn" id="lowdata-prev">Prev</button>
+          <span id="lowdata-page-info" class="num">—</span>
+          <button type="button" class="btn" id="lowdata-next">Next</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Outlet</th>
+              <th>City</th>
+              <th>State</th>
+              <th class="r">City Density</th>
+              <th class="r">Google Rating</th>
+              <th class="r">Total Ratings</th>
+              <th class="r">Scraped Written</th>
+            </tr>
+          </thead>
+          <tbody id="lowdata-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Limitations Block -->
+    <section class="block" aria-label="Methodology and limitations">
+      <div class="sec-head">
+        <h2>Scope &amp; Limitations</h2>
+        <span class="sec-meta">Every figure on this page is traceable to <a href="data/stores.json">data/stores.json</a></span>
+      </div>
+      <div class="limits-grid" id="limits-grid"></div>
+    </section>
+
+    <footer>
+      <span>La Pino'z Outlet Review Audit — India · Public Google Maps data only · Not a survey · Does not describe company practice.</span>
+      <span>Accent sampled from lapinozpizza.in (<code>#006630</code>) · Static HTML + <a href="data/stores.json">data/stores.json</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      let DATA = null;
+      let citySort = { key: 'total_active_outlets', dir: 'desc' };
+      let lowDataPage = 1;
+      const LOW_DATA_PER_PAGE = 25;
+
+      const $ = (id) => document.getElementById(id);
+
+      const fmtPct = (v) => (v == null || Number.isNaN(v) ? '—' : `${(v * 100).toFixed(1)}%`);
+      const fmtNum = (v) => (v == null || Number.isNaN(v) ? '—' : Number(v).toLocaleString('en-IN'));
+      const fmtStar = (v) => (v == null || Number.isNaN(v) ? '—' : `${Number(v).toFixed(2)}★`);
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function mean(arr) {
+        if (!arr.length) return null;
+        return arr.reduce((a, b) => a + b, 0) / arr.length;
+      }
+
+      function median(arr) {
+        if (!arr.length) return null;
+        const s = [...arr].sort((a, b) => a - b);
+        const m = Math.floor(s.length / 2);
+        return s.length % 2 === 0 ? (s[m - 1] + s[m]) / 2 : s[m];
+      }
+
+      function computeCohort(list) {
+        const n = list.length;
+        if (!n) {
+          return {
+            outlets: 0,
+            avg_rating: null,
+            median_rating: null,
+            written_reviews: 0,
+            low_star_reviews: 0,
+            low_star_share: null,
+            unanswered_low_star_reviews: 0,
+            unanswered_low_star_share: null,
+            themes: { delivery: 0, wrong_order: 0, staff: 0 },
+            theme_shares_of_low_star: { delivery: null, wrong_order: null, staff: null },
+          };
+        }
+        const ratings = list.map((o) => o.rating).filter((r) => typeof r === 'number');
+        const written = list.reduce((s, o) => s + o.written_review_count, 0);
+        const lowStar = list.reduce((s, o) => s + o.low_star_count, 0);
+        const unans = list.reduce((s, o) => s + o.unanswered_low_star_count, 0);
+        const delivery = list.reduce((s, o) => s + (o.themes?.delivery || 0), 0);
+        const wrong_order = list.reduce((s, o) => s + (o.themes?.wrong_order || 0), 0);
+        const staff = list.reduce((s, o) => s + (o.themes?.staff || 0), 0);
+        return {
+          outlets: n,
+          avg_rating: mean(ratings),
+          median_rating: median(ratings),
+          written_reviews: written,
+          low_star_reviews: lowStar,
+          low_star_share: written > 0 ? lowStar / written : null,
+          unanswered_low_star_reviews: unans,
+          unanswered_low_star_share: lowStar > 0 ? unans / lowStar : null,
+          themes: { delivery, wrong_order, staff },
+          theme_shares_of_low_star: {
+            delivery: lowStar > 0 ? delivery / lowStar : null,
+            wrong_order: lowStar > 0 ? wrong_order / lowStar : null,
+            staff: lowStar > 0 ? staff / lowStar : null,
+          },
+        };
+      }
+
+      function getFilterState() {
+        return {
+          state: $('filter-state').value,
+          density: $('filter-density').value,
+          rating: $('filter-rating').value,
+        };
+      }
+
+      function isFiltered() {
+        const f = getFilterState();
+        return f.state !== 'ALL' || f.density !== 'ALL' || f.rating !== 'ALL';
+      }
+
+      function getFilteredAnalysed() {
+        const f = getFilterState();
+        return DATA.analysed_outlets.filter((o) => {
+          if (f.state !== 'ALL' && o.state !== f.state) return false;
+          if (f.density !== 'ALL' && o.density_tier !== f.density) return false;
+          if (f.rating === 'lt35' && !(o.rating < 3.5)) return false;
+          if (f.rating === '35to39' && !(o.rating >= 3.5 && o.rating < 4.0)) return false;
+          if (f.rating === '40to44' && !(o.rating >= 4.0 && o.rating < 4.5)) return false;
+          if (f.rating === 'gte45' && !(o.rating >= 4.5)) return false;
+          return true;
+        });
+      }
+
+      function buildCityRows(list) {
+        const map = new Map();
+        for (const o of list) {
+          const key = `${o.city}|||${o.state}`;
+          if (!map.has(key)) map.set(key, { city: o.city, state: o.state, total_active_outlets: o.city_outlet_count, density_tier: o.density_tier, outlets: [] });
+          map.get(key).outlets.push(o);
+        }
+        return [...map.values()].map((g) => {
+          const st = computeCohort(g.outlets);
+          return {
+            city: g.city,
+            state: g.state,
+            total_active_outlets: g.total_active_outlets,
+            density_tier: g.density_tier,
+            analysed_outlets: st.outlets,
+            avg_rating: st.avg_rating,
+            median_rating: st.median_rating,
+            written_reviews: st.written_reviews,
+            low_star_reviews: st.low_star_reviews,
+            low_star_share: st.low_star_share,
+            unanswered_low_star_share: st.unanswered_low_star_share,
+          };
+        });
+      }
+
+      function barRowHtml(label, valueText, pctWidth, fillClass) {
+        const w = Math.max(0, Math.min(100, pctWidth || 0));
+        return `
+          <div class="bar-row">
+            <div class="bar-name" title="${esc(label)}">${esc(label)}</div>
+            <div class="bar-track"><div class="bar-fill ${fillClass || ''}" style="width:${w.toFixed(1)}%"></div></div>
+            <div class="bar-val num">${esc(valueText)}</div>
+          </div>`;
+      }
+
+      function renderHeadline(filtered, cityRows) {
+        const filt = isFiltered();
+        ['kpi-filter-tag-1', 'kpi-filter-tag-2', 'kpi-filter-tag-3'].forEach((id) => {
+          $(id).style.display = filt ? 'inline-block' : 'none';
+        });
+        $('btn-reset').style.display = filt ? 'inline-flex' : 'none';
+
+        const st = computeCohort(filtered);
+        $('kpi-analysed').textContent = fmtNum(st.outlets);
+        $('kpi-analysed-sub').textContent =
+          `${fmtNum(st.written_reviews)} written reviews · of ${fmtNum(DATA.meta.total_active_outlets_discovered)} active listings (≥${DATA.meta.written_review_threshold} written threshold)`;
+
+        $('kpi-lowshare').textContent = fmtPct(st.low_star_share);
+        $('kpi-lowshare-sub').textContent = st.outlets
+          ? `${fmtNum(st.low_star_reviews)} of ${fmtNum(st.written_reviews)} written · ${fmtPct(st.unanswered_low_star_share)} unanswered · ${fmtStar(st.avg_rating)} avg / ${fmtStar(st.median_rating)} median`
+          : 'No outlets match current filters';
+
+        // Best vs worst city spread (prefer cities with >=2 analysed outlets)
+        const min2 = cityRows.filter((c) => c.analysed_outlets >= 2 && c.avg_rating != null);
+        const pool = min2.length >= 2 ? min2 : cityRows.filter((c) => c.avg_rating != null);
+        const minUsed = min2.length >= 2 ? 2 : 1;
+
+        if (pool.length >= 2) {
+          const best = [...pool].sort((a, b) => b.avg_rating - a.avg_rating || (a.low_star_share ?? 1) - (b.low_star_share ?? 1))[0];
+          const worst = [...pool].sort((a, b) => a.avg_rating - b.avg_rating || (b.low_star_share ?? 0) - (a.low_star_share ?? 0))[0];
+          const spread = best.avg_rating - worst.avg_rating;
+          $('kpi-spread').textContent = `${spread.toFixed(2)}★`;
+          $('kpi-spread-sub').textContent =
+            `${best.city} (${fmtStar(best.avg_rating)}, n=${best.analysed_outlets}) vs ${worst.city} (${fmtStar(worst.avg_rating)}, n=${worst.analysed_outlets}) · cities with ≥${minUsed} analysed`;
+        } else {
+          $('kpi-spread').textContent = '—';
+          $('kpi-spread-sub').textContent = 'Need at least 2 cities in current filter to compute spread';
+        }
+      }
+
+      function renderComparisons(filtered) {
+        const high = computeCohort(filtered.filter((o) => o.density_tier === 'high'));
+        const low = computeCohort(filtered.filter((o) => o.density_tier === 'low'));
+
+        $('chart-density').innerHTML = `
+          <div class="bar-group">
+            <div class="bar-group-label">Average Rating (out of 5.00★)</div>
+            ${barRowHtml(`High ≥10 (n=${high.outlets})`, fmtStar(high.avg_rating), (high.avg_rating || 0) * 20, '')}
+            ${barRowHtml(`Low <10 (n=${low.outlets})`, fmtStar(low.avg_rating), (low.avg_rating || 0) * 20, 'muted')}
+          </div>
+          <div class="bar-group">
+            <div class="bar-group-label">1–2★ Share of Written Reviews</div>
+            ${barRowHtml(`High ≥10 (n=${high.outlets})`, fmtPct(high.low_star_share), (high.low_star_share || 0) * 100, 'neg')}
+            ${barRowHtml(`Low <10 (n=${low.outlets})`, fmtPct(low.low_star_share), (low.low_star_share || 0) * 100, 'neg-soft')}
+          </div>
+          <div class="bar-group">
+            <div class="bar-group-label">Unanswered 1–2★ Share</div>
+            ${barRowHtml(`High ≥10`, fmtPct(high.unanswered_low_star_share), (high.unanswered_low_star_share || 0) * 100, 'muted')}
+            ${barRowHtml(`Low <10`, fmtPct(low.unanswered_low_star_share), (low.unanswered_low_star_share || 0) * 100, 'muted')}
+          </div>
+        `;
+
+        const w18 = computeCohort(filtered.filter((o) => o.age_cohort === 'within_18m'));
+        const base = computeCohort(filtered.filter((o) => o.age_cohort === 'over_18m'));
+        const cappedCount = filtered.filter((o) => o.age_cohort === 'within_18m' && o.opening_proxy_capped).length;
+
+        $('cutoff-label').textContent = `≥ ${DATA.meta.cutoff_18m_date}`;
+        $('chart-opening').innerHTML = `
+          <div class="bar-group">
+            <div class="bar-group-label">Average Rating (out of 5.00★)</div>
+            ${barRowHtml(`≤18m proxy (n=${w18.outlets})`, fmtStar(w18.avg_rating), (w18.avg_rating || 0) * 20, '')}
+            ${barRowHtml(`Base >18m (n=${base.outlets})`, fmtStar(base.avg_rating), (base.avg_rating || 0) * 20, 'muted')}
+          </div>
+          <div class="bar-group">
+            <div class="bar-group-label">1–2★ Share of Written Reviews</div>
+            ${barRowHtml(`≤18m proxy (n=${w18.outlets})`, fmtPct(w18.low_star_share), (w18.low_star_share || 0) * 100, 'neg')}
+            ${barRowHtml(`Base >18m (n=${base.outlets})`, fmtPct(base.low_star_share), (base.low_star_share || 0) * 100, 'neg-soft')}
+          </div>
+          <div class="bar-group">
+            <div class="bar-group-label">Unanswered 1–2★ Share</div>
+            ${barRowHtml(`≤18m proxy`, fmtPct(w18.unanswered_low_star_share), (w18.unanswered_low_star_share || 0) * 100, 'muted')}
+            ${barRowHtml(`Base >18m`, fmtPct(base.unanswered_low_star_share), (base.unanswered_low_star_share || 0) * 100, 'muted')}
+          </div>
+        `;
+        $('opening-proxy-note').textContent =
+          `Proxy caveat: ${cappedCount} of ${w18.outlets} outlets in the ≤18-month bucket had total reviews exceeding the newest-first scrape cap, so this cohort reflects both newer openings and high-velocity older outlets.`;
+
+        const own = DATA.meta.ownership_labelled_all;
+        $('chart-ownership').innerHTML = `
+          <div class="ownership-stat-row">
+            <div class="own-box"><div class="big num">${fmtNum(own.company)}</div><div class="lbl">Company-labelled</div></div>
+            <div class="own-box"><div class="big num">${fmtNum(own.franchise)}</div><div class="lbl">Franchise-labelled</div></div>
+            <div class="own-box"><div class="big num">${fmtNum(own.unlabelled)}</div><div class="lbl">Unlabelled on Maps</div></div>
+          </div>
+        `;
+        $('ownership-disclosure').textContent = DATA.comparisons.ownership.note;
+      }
+
+      function renderThemes(filtered) {
+        const asc = [...filtered].sort((a, b) => (a.rating ?? 99) - (b.rating ?? 99) || (b.low_star_share ?? 0) - (a.low_star_share ?? 0));
+        const desc = [...filtered].sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || (a.low_star_share ?? 1) - (b.low_star_share ?? 1));
+        const k = Math.min(30, filtered.length);
+        const b30 = computeCohort(asc.slice(0, k));
+        const t30 = computeCohort(desc.slice(0, k));
+
+        const overlap = Math.max(0, k * 2 - filtered.length);
+        $('theme-cohort-note').textContent =
+          filtered.length === 0
+            ? 'No outlets in current filter'
+            : overlap > 0
+              ? `Bottom ${k} vs Top ${k} of ${filtered.length} analysed outlets (${overlap} mid-ranked outlets overlap)`
+              : `Disjoint Bottom ${k} vs Top ${k} of ${filtered.length} analysed outlets`;
+
+        const themeList = [
+          { key: 'staff', label: 'Staff / Service Behaviour' },
+          { key: 'delivery', label: 'Cold or Late Delivery' },
+          { key: 'wrong_order', label: 'Wrong or Missing Order' },
+        ];
+
+        const maxShare = Math.max(
+          0.35,
+          ...themeList.flatMap((t) => [b30.theme_shares_of_low_star[t.key] || 0, t30.theme_shares_of_low_star[t.key] || 0])
+        );
+
+        $('chart-themes').innerHTML = themeList.map((t) => {
+          const bShare = b30.theme_shares_of_low_star[t.key];
+          const tShare = t30.theme_shares_of_low_star[t.key];
+          return `
+            <div class="bar-group">
+              <div class="bar-group-label">${esc(t.label)}</div>
+              ${barRowHtml(`Bottom ${k} (${b30.themes[t.key]})`, fmtPct(bShare), ((bShare || 0) / maxShare) * 100, 'neg')}
+              ${barRowHtml(`Top ${k} (${t30.themes[t.key]})`, fmtPct(tShare), ((tShare || 0) / maxShare) * 100, '')}
+            </div>`;
+        }).join('');
+
+        $('table-theme-summary').innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th class="r">Bottom ${k}</th>
+                <th class="r">Top ${k}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Avg Rating</td><td class="r num"><strong>${fmtStar(b30.avg_rating)}</strong></td><td class="r num"><strong>${fmtStar(t30.avg_rating)}</strong></td></tr>
+              <tr><td>Median Rating</td><td class="r num">${fmtStar(b30.median_rating)}</td><td class="r num">${fmtStar(t30.median_rating)}</td></tr>
+              <tr><td>Written Reviews</td><td class="r num">${fmtNum(b30.written_reviews)}</td><td class="r num">${fmtNum(t30.written_reviews)}</td></tr>
+              <tr><td>1–2★ Written Share</td><td class="r num" style="color:var(--neg);font-weight:650">${fmtPct(b30.low_star_share)}</td><td class="r num">${fmtPct(t30.low_star_share)}</td></tr>
+              <tr><td>Unanswered 1–2★</td><td class="r num">${fmtPct(b30.unanswered_low_star_share)}</td><td class="r num">${fmtPct(t30.unanswered_low_star_share)}</td></tr>
+            </tbody>
+          </table>`;
+      }
+
+      function renderCityTable(cityRows) {
+        const sorted = [...cityRows].sort((a, b) => {
+          const va = a[citySort.key];
+          const vb = b[citySort.key];
+          if (typeof va === 'string') {
+            return citySort.dir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+          }
+          const na = va == null ? -Infinity : va;
+          const nb = vb == null ? -Infinity : vb;
+          return citySort.dir === 'asc' ? na - nb : nb - na;
+        });
+
+        document.querySelectorAll('#city-table th.sortable').forEach((th) => {
+          th.classList.remove('sort-asc', 'sort-desc');
+          if (th.dataset.sort === citySort.key) {
+            th.classList.add(citySort.dir === 'asc' ? 'sort-asc' : 'sort-desc');
+          }
+        });
+
+        $('city-count-note').textContent = `${sorted.length} cities with analysed outlets · Click any column header to sort`;
+
+        if (!sorted.length) {
+          $('city-tbody').innerHTML = `<tr><td colspan="9" class="empty-state">No cities match the active filters.</td></tr>`;
+          return;
+        }
+
+        $('city-tbody').innerHTML = sorted.map((c) => `
+          <tr>
+            <td><strong>${esc(c.city)}</strong></td>
+            <td>${esc(c.state)}</td>
+            <td class="r num">
+              ${fmtNum(c.total_active_outlets)}
+              <span class="badge ${c.density_tier === 'high' ? 'badge-high' : 'badge-low'}" style="margin-left:4px">${c.density_tier === 'high' ? '10+' : '<10'}</span>
+            </td>
+            <td class="r num">${fmtNum(c.analysed_outlets)}</td>
+            <td class="r num"><strong>${fmtStar(c.avg_rating)}</strong></td>
+            <td class="r num">${fmtStar(c.median_rating)}</td>
+            <td class="r num">${fmtNum(c.written_reviews)}</td>
+            <td class="r num" style="${(c.low_star_share || 0) >= 0.4 ? 'color:var(--neg);font-weight:650' : ''}">${fmtPct(c.low_star_share)}</td>
+            <td class="r num">${fmtPct(c.unanswered_low_star_share)}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderQuoteHtml(q) {
+        const themeLabels = { delivery: 'Cold/Late Delivery', wrong_order: 'Wrong Order', staff: 'Staff' };
+        const pills = (q.themes || []).map((t) => `<span class="badge badge-warn">${esc(themeLabels[t] || t)}</span>`).join(' ');
+        const replyBadge = q.owner_reply
+          ? `<span class="badge badge-high">Replied</span>`
+          : `<span class="badge badge-neg">No reply</span>`;
+        return `
+          <div class="quote-item">
+            <div class="quote-meta">
+              <span class="quote-stars num">${q.stars}★</span>
+              <span class="num">${esc(q.date)}</span>
+              ${replyBadge}
+              ${pills}
+            </div>
+            <div>“${esc(q.text)}”</div>
+          </div>`;
+      }
+
+      function renderBottom30(filtered) {
+        const sorted = [...filtered]
+          .sort((a, b) => (a.rating ?? 99) - (b.rating ?? 99) || (b.low_star_share ?? 0) - (a.low_star_share ?? 0))
+          .slice(0, 30);
+
+        $('bottom30-meta').textContent = `Showing ${sorted.length} lowest-rated analysed outlets (sorted by Google rating asc, then 1–2★ share desc)`;
+
+        if (!sorted.length) {
+          $('bottom30-tbody').innerHTML = `<tr><td colspan="8" class="empty-state">No analysed outlets match the active filters.</td></tr>`;
+          return;
+        }
+
+        $('bottom30-tbody').innerHTML = sorted.map((o, i) => {
+          const quotes = o.sample_quotes || [];
+          const firstQuote = quotes[0] ? renderQuoteHtml(quotes[0]) : '<span style="color:var(--ink-muted);font-size:12px">No written 1–2★ quotes captured</span>';
+          const moreQuotes = quotes.slice(1);
+          const extraId = `eq-${i}`;
+          const extraBlock = moreQuotes.length
+            ? `<button type="button" class="quote-toggle" data-target="${extraId}">+ Show ${moreQuotes.length} more quote${moreQuotes.length > 1 ? 's' : ''}</button>
+               <div class="extra-quotes" id="${extraId}">${moreQuotes.map(renderQuoteHtml).join('')}</div>`
+            : '';
+
+          return `
+            <tr>
+              <td class="r num" style="color:var(--ink-muted)">${i + 1}</td>
+              <td>
+                <div><a href="${esc(o.google_maps_url)}" target="_blank" rel="noopener"><strong>${esc(o.name)}</strong></a></div>
+                <div style="font-size:12px;color:var(--ink-muted)">
+                  ${esc(o.city)}, ${esc(o.state)} ·
+                  <span class="badge ${o.density_tier === 'high' ? 'badge-high' : 'badge-low'}">${o.city_outlet_count} in city</span>
+                </div>
+              </td>
+              <td class="r num"><strong style="${o.rating < 3.5 ? 'color:var(--neg)' : ''}">${fmtStar(o.rating)}</strong></td>
+              <td class="r num">${fmtNum(o.written_review_count)}<div style="font-size:11px;color:var(--ink-muted)">of ${fmtNum(o.total_review_count)}</div></td>
+              <td class="r num" style="color:var(--neg);font-weight:650">${fmtPct(o.low_star_share)}<div style="font-size:11px;color:var(--ink-muted);font-weight:400">${fmtNum(o.low_star_count)} revs</div></td>
+              <td class="r num">${fmtPct(o.unanswered_low_star_share)}</td>
+              <td class="num" style="font-size:12px;white-space:nowrap">
+                <div>Staff: <strong>${o.themes?.staff || 0}</strong></div>
+                <div>Delivery: <strong>${o.themes?.delivery || 0}</strong></div>
+                <div>Wrong: <strong>${o.themes?.wrong_order || 0}</strong></div>
+              </td>
+              <td class="quote-cell">${firstQuote}${extraBlock}</td>
+            </tr>`;
+        }).join('');
+
+        document.querySelectorAll('.quote-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = $(btn.dataset.target);
+            const open = target.classList.toggle('open');
+            btn.textContent = open
+              ? '− Hide extra quotes'
+              : `+ Show ${target.children.length} more quote${target.children.length > 1 ? 's' : ''}`;
+          });
+        });
+      }
+
+      function renderLowData() {
+        const q = ($('lowdata-search').value || '').trim().toLowerCase();
+        const rows = DATA.low_data_outlets.filter((o) => {
+          if (!q) return true;
+          return (
+            (o.name || '').toLowerCase().includes(q) ||
+            (o.city || '').toLowerCase().includes(q) ||
+            (o.state || '').toLowerCase().includes(q)
+          );
+        });
+
+        const totalPages = Math.max(1, Math.ceil(rows.length / LOW_DATA_PER_PAGE));
+        if (lowDataPage > totalPages) lowDataPage = totalPages;
+        const start = (lowDataPage - 1) * LOW_DATA_PER_PAGE;
+        const slice = rows.slice(start, start + LOW_DATA_PER_PAGE);
+
+        $('lowdata-meta').textContent = `${fmtNum(DATA.low_data_outlets.length)} outlets excluded (<${DATA.meta.written_review_threshold} written reviews)`;
+        $('lowdata-page-info').textContent = `Page ${lowDataPage} of ${totalPages} (${fmtNum(rows.length)} shown)`;
+        $('lowdata-prev').disabled = lowDataPage <= 1;
+        $('lowdata-next').disabled = lowDataPage >= totalPages;
+
+        if (!slice.length) {
+          $('lowdata-tbody').innerHTML = `<tr><td colspan="7" class="empty-state">No low-data outlets match your search.</td></tr>`;
+          return;
+        }
+
+        $('lowdata-tbody').innerHTML = slice.map((o) => `
+          <tr>
+            <td><a href="${esc(o.google_maps_url)}" target="_blank" rel="noopener">${esc(o.name)}</a></td>
+            <td>${esc(o.city)}</td>
+            <td>${esc(o.state)}</td>
+            <td class="r num">${fmtNum(o.city_outlet_count)}</td>
+            <td class="r num">${fmtStar(o.rating)}</td>
+            <td class="r num">${fmtNum(o.total_review_count)}</td>
+            <td class="r num">${fmtNum(o.written_review_count)}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderLimitations() {
+        const m = DATA.meta;
+        const items = [
+          {
+            title: 'Scrape Date',
+            body: `All listings and reviews reflect publicly visible Google Maps data as of ${m.scrape_date}. Outlets opened, renamed, or closed after this date are not reflected.`,
+          },
+          {
+            title: 'Outlets Found vs ~700 Reported',
+            body: `Discovered ${fmtNum(m.total_active_outlets_discovered)} active unique India listings (permanently closed dropped; deduped on place_id) against ~${fmtNum(m.reference_footprint)} reported chain outlets (${fmtNum(m.website_listed_outlets)} listed on lapinozpizza.in; HQ ${m.hq_location}).`,
+          },
+          {
+            title: 'Ownership Coverage',
+            body: `Google Maps does not expose franchise vs company-operated ownership. ${m.ownership_labelled_all.company} company-labelled and ${m.ownership_labelled_all.franchise} franchise-labelled listings were found across all ${fmtNum(m.total_active_outlets_discovered)} active outlets; ownership is never inferred.`,
+          },
+          {
+            title: 'Opening-Date Proxy',
+            body: `Earliest captured review within 18 months (≥ ${m.cutoff_18m_date}) is used as an opening proxy. Because reviews are capped newest-first, high-volume older outlets also appear in the ≤18-month window; this proxy reflects review velocity as well as opening date.`,
+          },
+          {
+            title: 'Review Sample Cap & Threshold',
+            body: `Reviews were collected newest-first up to a cap of ${m.review_sample_cap} per outlet (${m.actual_scrape_cap_most_outlets} on the stratified Apify pass). Only ${fmtNum(m.analysed_outlets_count)} outlets met the ≥${m.written_review_threshold} written-review threshold; ${fmtNum(m.low_data_outlets_count)} below-threshold/unscraped listings are isolated in the low-data table.`,
+          },
+          {
+            title: 'No Sales Data & Non-Survey Notice',
+            body: `This audit uses only publicly visible Google Maps listings and reviews. It is not a representative customer survey, includes no order-volume or sales data, and nothing on this page describes company practice.`,
+          },
+        ];
+
+        $('limits-grid').innerHTML = items.map((it) => `
+          <div class="limit-item">
+            <h3>${esc(it.title)}</h3>
+            <p>${esc(it.body)}</p>
+          </div>
+        `).join('');
+      }
+
+      function exportCsv() {
+        const rows = getFilteredAnalysed();
+        const cols = [
+          'place_id', 'name', 'city', 'state', 'city_outlet_count', 'density_tier',
+          'rating', 'total_review_count', 'written_review_count', 'written_avg_rating',
+          'written_median_rating', 'low_star_count', 'low_star_share',
+          'unanswered_low_star_count', 'unanswered_low_star_share',
+          'earliest_review_date', 'age_cohort', 'ownership_label',
+          'theme_delivery', 'theme_wrong_order', 'theme_staff', 'google_maps_url'
+        ];
+        const csvEsc = (v) => {
+          const s = String(v ?? '');
+          return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+        const lines = [cols.join(',')];
+        for (const o of rows) {
+          const vals = [
+            o.place_id, o.name, o.city, o.state, o.city_outlet_count, o.density_tier,
+            o.rating, o.total_review_count, o.written_review_count, o.written_avg_rating,
+            o.written_median_rating, o.low_star_count, o.low_star_share,
+            o.unanswered_low_star_count, o.unanswered_low_star_share,
+            o.earliest_review_date, o.age_cohort, o.ownership_label,
+            o.themes?.delivery ?? 0, o.themes?.wrong_order ?? 0, o.themes?.staff ?? 0,
+            o.google_maps_url
+          ];
+          lines.push(vals.map(csvEsc).join(','));
+        }
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `lapinoz-outlet-review-audit-${DATA.meta.scrape_date}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function renderAll() {
+        const filtered = getFilteredAnalysed();
+        const cityRows = buildCityRows(filtered);
+        renderHeadline(filtered, cityRows);
+        renderComparisons(filtered);
+        renderThemes(filtered);
+        renderCityTable(cityRows);
+        renderBottom30(filtered);
+      }
+
+      async function init() {
+        try {
+          const res = await fetch('data/stores.json');
+          if (!res.ok) throw new Error(`HTTP ${res.status} loading data/stores.json`);
+          DATA = await res.json();
+        } catch (err) {
+          const eb = $('error-banner');
+          eb.style.display = 'block';
+          eb.textContent = `Could not load data/stores.json (${err.message}). If opening locally, serve this folder over HTTP (e.g. python3 -m http.server) or deploy to GitHub Pages.`;
+          return;
+        }
+
+        $('top-scrape-date').textContent = DATA.meta.scrape_date;
+        $('head-scrape-date').textContent = DATA.meta.scrape_date;
+        $('top-discovered').textContent = fmtNum(DATA.meta.total_active_outlets_discovered);
+
+        // Populate State filter
+        const states = [...new Set(DATA.analysed_outlets.map((o) => o.state))].sort();
+        const stateSel = $('filter-state');
+        for (const st of states) {
+          const opt = document.createElement('option');
+          opt.value = st;
+          opt.textContent = st;
+          stateSel.appendChild(opt);
+        }
+
+        // Bind filter events
+        ['filter-state', 'filter-density', 'filter-rating'].forEach((id) => {
+          $(id).addEventListener('change', renderAll);
+        });
+        $('btn-reset').addEventListener('click', () => {
+          $('filter-state').value = 'ALL';
+          $('filter-density').value = 'ALL';
+          $('filter-rating').value = 'ALL';
+          renderAll();
+        });
+        $('btn-export-csv').addEventListener('click', exportCsv);
+
+        // Bind city table sort
+        document.querySelectorAll('#city-table th.sortable').forEach((th) => {
+          th.addEventListener('click', () => {
+            const key = th.dataset.sort;
+            if (citySort.key === key) {
+              citySort.dir = citySort.dir === 'asc' ? 'desc' : 'asc';
+            } else {
+              citySort = { key, dir: key === 'city' || key === 'state' ? 'asc' : 'desc' };
+            }
+            renderCityTable(buildCityRows(getFilteredAnalysed()));
+          });
+        });
+
+        // Bind low-data table search & pager
+        $('lowdata-search').addEventListener('input', () => {
+          lowDataPage = 1;
+          renderLowData();
+        });
+        $('lowdata-prev').addEventListener('click', () => {
+          if (lowDataPage > 1) { lowDataPage--; renderLowData(); }
+        });
+        $('lowdata-next').addEventListener('click', () => {
+          lowDataPage++;
+          renderLowData();
+        });
+
+        renderAll();
+        renderLowData();
+        renderLimitations();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
